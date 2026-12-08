@@ -1,0 +1,20 @@
+# Segredos e variáveis locais
+.env
+.env.*
+!.env.example
+
+# Dados brutos grandes do TSE (>100 MB) e banco intermediário DuckDB
+dados/brutos/
+dados/processados/*.duckdb
+dados/processados/*.duckdb.wal
+
+# Build e dependências front-end
+app/node_modules/
+app/dist/
+
+# Python e capturas temporárias de teste
+__pycache__/
+*.pyc
+.venv/
+testes/capturas/
+.playwright-mcp/

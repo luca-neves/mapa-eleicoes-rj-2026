@@ -1,0 +1,147 @@
+{
+  "gerado_em": "08/12/2026 17:16",
+  "eleicao": "Eleições Gerais 2026 (1º turno: 04/10/2026 · 2º turno: 25/10/2026)",
+  "uf": "RJ",
+  "total_municipios": 92,
+  "locais_total_tse": 5061,
+  "locais_geocodificados_validos": 5058,
+  "locais_rejeitados_geo": 3,
+  "taxa_geocodificacao_pct": 99.94,
+  "reconciliacao": [
+    {
+      "cargo_id": "presidente",
+      "cargo_nome": "Presidente",
+      "turno": 1,
+      "municipios_count": 92,
+      "aptos_oficial": 12857648,
+      "comparecimento_oficial": 9859802,
+      "abstencao_oficial": 2997846,
+      "brancos_oficial": 201979,
+      "nulos_oficial": 288123,
+      "validos_nominais_oficial": 9369700,
+      "legenda_oficial": 0,
+      "anulados_sub_judice": 387,
+      "total_votos_secoes": 9859802,
+      "diferenca_total": 0,
+      "nota": "Inclui 387 votos anulados técnicos (sub judice) somados em nulos no TSE.",
+      "status": "OK"
+    },
+    {
+      "cargo_id": "presidente",
+      "cargo_nome": "Presidente",
+      "turno": 2,
+      "municipios_count": 92,
+      "aptos_oficial": 12857526,
+      "comparecimento_oficial": 10077449,
+      "abstencao_oficial": 2780077,
+      "brancos_oficial": 111682,
+      "nulos_oficial": 231341,
+      "validos_nominais_oficial": 9734426,
+      "legenda_oficial": 0,
+      "anulados_sub_judice": 0,
+      "total_votos_secoes": 10077449,
+      "diferenca_total": 0,
+      "nota": "Reconciliação exata entre boletins por seção e totalização oficial por município/zona.",
+      "status": "OK"
+    },
+    {
+      "cargo_id": "governador",
+      "cargo_nome": "Governador",
+      "turno": 1,
+      "municipios_count": 92,
+      "aptos_oficial": 12842517,
+      "comparecimento_oficial": 9845867,
+      "abstencao_oficial": 2996650,
+      "brancos_oficial": 501537,
+      "nulos_oficial": 949703,
+      "validos_nominais_oficial": 8394627,
+      "legenda_oficial": 0,
+      "anulados_sub_judice": 274411,
+      "total_votos_secoes": 9845867,
+      "diferenca_total": 0,
+      "nota": "Inclui 274.411 votos anulados técnicos (sub judice) somados em nulos no TSE.",
+      "status": "OK"
+    },
+    {
+      "cargo_id": "senador",
+      "cargo_nome": "Senador (2 vagas)",
+      "turno": 1,
+      "municipios_count": 92,
+      "aptos_oficial": 12842517,
+      "comparecimento_oficial": 9845867,
+      "abstencao_oficial": 2996650,
+      "brancos_oficial": 1700766,
+      "nulos_oficial": 2061486,
+      "validos_nominais_oficial": 15923657,
+      "legenda_oficial": 0,
+      "anulados_sub_judice": 5825,
+      "total_votos_secoes": 19691734,
+      "diferenca_total": 0,
+      "nota": "Votação de 2 vagas por eleitor (total de votos = 2× comparecimento).",
+      "status": "OK"
+    },
+    {
+      "cargo_id": "dep_federal",
+      "cargo_nome": "Deputado Federal",
+      "turno": 1,
+      "municipios_count": 92,
+      "aptos_oficial": 12842517,
+      "comparecimento_oficial": 9845867,
+      "abstencao_oficial": 2996650,
+      "brancos_oficial": 518397,
+      "nulos_oficial": 469970,
+      "validos_nominais_oficial": 8468427,
+      "legenda_oficial": 276699,
+      "anulados_sub_judice": 137043,
+      "total_votos_secoes": 9845867,
+      "diferenca_total": 0,
+      "nota": "Inclui 137.043 votos anulados técnicos (sub judice) somados em nulos no TSE.",
+      "status": "OK"
+    },
+    {
+      "cargo_id": "dep_estadual",
+      "cargo_nome": "Deputado Estadual",
+      "turno": 1,
+      "municipios_count": 92,
+      "aptos_oficial": 12842517,
+      "comparecimento_oficial": 9845867,
+      "abstencao_oficial": 2996650,
+      "brancos_oficial": 570853,
+      "nulos_oficial": 456720,
+      "validos_nominais_oficial": 8001725,
+      "legenda_oficial": 536018,
+      "anulados_sub_judice": 282368,
+      "total_votos_secoes": 9845867,
+      "diferenca_total": 0,
+      "nota": "Inclui 282.368 votos anulados técnicos (sub judice) somados em nulos no TSE.",
+      "status": "OK"
+    }
+  ],
+  "fontes": [
+    {
+      "nome": "TSE — Votação por Seção Eleitoral 2026 (RJ e BR)",
+      "arquivo": "votacao_secao_2026_RJ.zip / votacao_secao_2026_BR.zip",
+      "url": "https://dadosabertos.tse.jus.br/"
+    },
+    {
+      "nome": "TSE — Detalhe da Votação por Município e Zona 2026",
+      "arquivo": "detalhe_votacao_munzona_2026.zip",
+      "url": "https://dadosabertos.tse.jus.br/"
+    },
+    {
+      "nome": "TSE — Eleitorado e Coordenadas por Local de Votação 2026 (RJ)",
+      "arquivo": "eleitorado_local_votacao_2026.zip",
+      "url": "https://dadosabertos.tse.jus.br/"
+    },
+    {
+      "nome": "TSE — Cadastro de Candidatos 2026 (RJ e BR)",
+      "arquivo": "consulta_cand_2026.zip",
+      "url": "https://dadosabertos.tse.jus.br/"
+    },
+    {
+      "nome": "IBGE — Malha Municipal UF 33, População (Censo 2022) e PIB (2023)",
+      "arquivo": "API v3 Malhas / Agregados 4714 e 5938",
+      "url": "https://servicodados.ibge.gov.br/"
+    }
+  ]
+}

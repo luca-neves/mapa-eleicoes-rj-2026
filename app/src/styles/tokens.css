@@ -1,0 +1,97 @@
+/*
+DIREÇÃO
+Assunto e leitor: Atlas Eleitoral das Eleições Gerais de 2026 no Estado do Rio de Janeiro; recrutadores e gestores técnicos de dados.
+Regime: bancada.
+Referência: cadernos cartográficos do IBGE e mapas eleitorais editoriais do Nexo Jornal / NYT.
+Paleta: papel #F4F5F3 · superfície #FFFFFF · tinta #141918 · ardósia #4B5754 · fio #D6DCD8 · cobalto #1D4ED8 · escala partidária nos dados.
+Tipografia: Schibsted Grotesk (interface e títulos) · IBM Plex Mono (coordenadas, códigos e auditoria).
+*/
+
+@layer base, layout, componentes, estados;
+
+:root {
+  --papel: #f4f5f3;
+  --papel-mapa: #e8ecea;
+  --superficie: #ffffff;
+  --superficie-alt: #f8f9f8;
+  --texto: #141918;
+  --texto-sec: #4b5754;
+  --texto-ter: #64716d;
+  --fio: #d6dcd8;
+  --fio-forte: #b5bfba;
+  --destaque: #1d4ed8;
+  --destaque-suave: #e8eefc;
+  --ok: #15803d;
+  --ok-suave: #e7f6ec;
+  --alerta: #b45309;
+  --alerta-suave: #fef3c7;
+  --critico: #b91c1c;
+  --critico-suave: #fee2e2;
+  --sombra-sm: 0 1px 2px rgba(20, 25, 24, 0.08);
+  --sombra-md: 0 6px 20px rgba(20, 25, 24, 0.12);
+  --fonte-texto: 'Schibsted Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --fonte-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --raio-xs: 2px;
+  --raio-sm: 4px;
+  --raio-md: 6px;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    background-color: var(--papel);
+    color: var(--texto);
+    font-family: var(--fonte-texto);
+    font-size: 14px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--destaque-suave);
+    color: var(--texto);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--destaque);
+    outline-offset: 2px;
+  }
+
+  button,
+  input,
+  select {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mono {
+    font-family: var(--fonte-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--fio-forte) transparent;
+  }
+}

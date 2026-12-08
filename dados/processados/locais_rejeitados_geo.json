@@ -1,0 +1,41 @@
+[
+  {
+    "id": "59277_146_1198",
+    "cod_ibge": "3300258",
+    "municipio": "Arraial do Cabo",
+    "zona": 146,
+    "nr_local": 1198,
+    "nome": "CRECHE MARIA DA GLÓRIA FELIX BARRETO",
+    "bairro": "CENTRO",
+    "raw_lat": "-1",
+    "raw_lon": "-1",
+    "aptos": 1788,
+    "motivo": "Coordenada ausente ou fora do bounding box do Estado do RJ"
+  },
+  {
+    "id": "59277_146_1171",
+    "cod_ibge": "3300258",
+    "municipio": "Arraial do Cabo",
+    "zona": 146,
+    "nr_local": 1171,
+    "nome": "ESCOLA MUNICIPAL ADOLPHO BERANGER JUNIOR",
+    "bairro": "CENTRO",
+    "raw_lat": "-1",
+    "raw_lon": "-1",
+    "aptos": 3025,
+    "motivo": "Coordenada ausente ou fora do bounding box do Estado do RJ"
+  },
+  {
+    "id": "59277_146_1180",
+    "cod_ibge": "3300258",
+    "municipio": "Arraial do Cabo",
+    "zona": 146,
+    "nr_local": 1180,
+    "nome": "ESCOLA MUNICIPAL JOÃO TORRES",
+    "bairro": "PRAINHA",
+    "raw_lat": "-1",
+    "raw_lon": "-1",
+    "aptos": 2120,
+    "motivo": "Coordenada ausente ou fora do bounding box do Estado do RJ"
+  }
+]

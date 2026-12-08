@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <!--
+    DIREÇÃO
+    Assunto e leitor: Atlas Eleitoral das Eleições Gerais de 2026 no Estado do Rio de Janeiro (92 municípios, bairros e 5.058 locais de votação); recrutadores de Dados/Analytics e gestores técnicos avaliando profundidade de dashboard e rigor de dados.
+    Regime: bancada.
+    Referência: cadernos cartográficos do IBGE (Atlas Nacional Digital) e mapas eleitorais editoriais do Nexo Jornal e The New York Times (papel mineral claro de alto contraste, cor saturada apenas nos dados de voto/margem).
+    Paleta: papel cartográfico #F4F5F3 (fundo) · superfície técnica #FFFFFF (painéis e controles) · tinta grafite #141918 (texto principal) · ardósia #4B5754 (texto secundário e rótulos) · cobalto #1D4ED8 (foco e seleção ativa) · escala partidária saturada com intensidade proporcional à margem de vitória.
+    Tipografia: Schibsted Grotesk (títulos, controles e leitura) · IBM Plex Mono (coordenadas, zona/seção, códigos IBGE/TSE e totais de auditoria).
+    Composição: tela cheia de bancada (100dvh, ocupa 100% da janela em desktop até 1800px+); barra superior de 52px com seletores de cargo, turno, métrica e auditoria; corpo em 2 colunas assimétricas (mapa WebGL dominante ~64% à esquerda com busca, breadcrumb e legenda cartográfica; painel analítico ~36% à direita com KPIs separados por fios, ranking de candidatos clicável e abas de territórios, socioeconomia IBGE e migração de votos). No celular (390x844), mapa no topo (52vh) e painel analítico completo logo abaixo.
+    Ordem de leitura: 1) Mapa coroplético com vencedor e margem de vitória nos 92 municípios (e zoom até escolas) 2) Faixa de 4 indicadores e ranking de candidatos da área ativa 3) Tabela ordenável de territórios/bairros/escolas e dispersão socioeconômica (PIB per capita / população × voto).
+    Motion: apenas mudança de estado (hover 120ms, flyTo do mapa respeitando prefers-reduced-motion, abertura de modal 180ms); zero animação em repouso.
+    Recusado: tema escuro com neon; cartões arredondados iguais empilhados; texto de marketing; contadores animados de zero; Inter/Space Grotesk.
+    -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Eleições RJ 2026 — Atlas Eleitoral</title>
+    <meta
+      name="description"
+      content="Dashboard geoespacial interativo das Eleições Gerais de 2026 no Estado do Rio de Janeiro com dados oficiais do TSE e IBGE."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
