@@ -1,21 +1,23 @@
 # Atlas Eleitoral RJ 2026
 
-Dashboard geoespacial interativo das **Eleições Gerais de 2026 no Estado do Rio de Janeiro**, construído de ponta a ponta sobre dados públicos oficiais do **TSE (Portal de Dados Abertos)** e do **IBGE (Malha Municipal, Censo 2022 e PIB 2023)**.
+**[Abrir o mapa ao vivo](https://luca-neves.github.io/mapa-eleicoes-rj-2026/)**
 
-O projeto une um pipeline analítico local (**Python + DuckDB + Pydantic**) com uma aplicação cartográfica estática (**React + TypeScript + MapLibre GL JS**), permitindo navegar dos 92 municípios até cada uma das **5.030 escolas/locais de votação** com reconciliação oficial de urnas embarcada na interface.
+Mapa interativo das Eleições Gerais de 2026 no Estado do Rio de Janeiro, feito sobre os dados abertos do TSE e do IBGE (malha municipal, Censo 2022 e PIB 2023). Vai dos 92 municípios até cada um dos 5.030 locais de votação.
 
-![Panorama Estadual — Governador RJ 2026](docs/prints/01-panorama-governador-rj.png)
+Um pipeline local em Python, DuckDB e Pydantic prepara os dados e confere os votos por seção contra a totalização oficial do TSE. O resultado é publicado como site estático em React, TypeScript e MapLibre GL JS, sem servidor.
+
+![Panorama Estadual: Governador RJ 2026](docs/prints/01-panorama-governador-rj.png)
 
 ## Números do projeto
 
 | Dimensão | Valor verificado |
 |---|---|
-| Cobertura territorial | **92 / 92 municípios** do RJ (100% de casamento TSE × IBGE) |
-| Granularidade espacial | Estado → Mesorregiões → Municípios → **2.039 bairros** → **5.030 locais de votação** |
+| Cobertura territorial | 92 / 92 municípios do RJ (100% de casamento TSE × IBGE) |
+| Granularidade espacial | Estado → Mesorregiões → Municípios → 2.039 bairros → 5.030 locais de votação |
 | Cargos incluídos | Presidente (1º e 2º turnos), Governador, Senador (2 vagas), Dep. Federal e Dep. Estadual |
-| Taxa de geocodificação | **99,94%** (`5.058` válidos de `5.061` no cadastro TSE; 3 rejeitados auditados) |
-| Reconciliação oficial | **0 votos de diferença** entre boletins por seção e `detalhe_votacao_munzona` nos 5 cargos/turnos |
-| Carga inicial do front-end | **~434 KB** (malha + resumo + auditoria), sem servidor de banco de dados em produção |
+| Taxa de geocodificação | 99,94% (`5.058` válidos de `5.061` no cadastro TSE; 3 rejeitados auditados) |
+| Reconciliação oficial | 0 votos de diferença entre boletins por seção e `detalhe_votacao_munzona` nos 5 cargos/turnos |
+| Carga inicial do front-end | ~434 KB (malha + resumo + auditoria), sem servidor de banco de dados em produção |
 
 ---
 
@@ -29,19 +31,19 @@ Ao clicar em um município ou dar zoom acima de `10×`, o mapa transita automati
 
 ### 2. Migração 1º → 2º turno (Presidente) e redutos eleitorais
 
-Para a disputa presidencial, a camada de **Migração 1º → 2º turno** usa escala divergente para evidenciar o ganho ou perda em pontos percentuais de cada candidato por município e por escola, destacando as **9 cidades que viraram de vencedor** entre os turnos. Em todos os 5 cargos (inclusive proporcionais), clicar em qualquer candidato no ranking ativa o modo **Reduto**, exibindo a concentração territorial daquela candidatura no estado.
+Para a disputa presidencial, a camada de Migração 1º → 2º turno usa escala divergente para evidenciar o ganho ou perda em pontos percentuais de cada candidato por município e por escola, destacando as 9 cidades que viraram de vencedor entre os turnos. Em todos os 5 cargos (inclusive proporcionais), clicar em qualquer candidato no ranking ativa o modo Reduto, exibindo a concentração territorial daquela candidatura no estado.
 
 ![Migração de votos entre 1º e 2º turnos para Presidente no RJ](docs/prints/03-migracao-presidente-turnos.png)
 
 ### 3. Cruzamento socioeconômico IBGE (PIB per capita e População)
 
-A aba **Socioeconomia IBGE** cruza os resultados eleitorais dos 92 municípios com o **PIB per capita (IBGE 2023)** e a **População Residente (Censo 2022)** em escala logarítmica, calculando o coeficiente de correlação de Pearson (`r`) em tempo real. Passar o mouse sobre qualquer ponto do gráfico destaca o município correspondente no mapa, acompanhado pelo consolidado das 6 mesorregiões fluminenses.
+A aba Socioeconomia IBGE cruza os resultados eleitorais dos 92 municípios com o PIB per capita (IBGE 2023) e a População Residente (Censo 2022) em escala logarítmica, calculando o coeficiente de correlação de Pearson (`r`) em tempo real. Passar o mouse sobre qualquer ponto do gráfico destaca o município correspondente no mapa, acompanhado pelo consolidado das 6 mesorregiões fluminenses.
 
 ![Dispersão socioeconômica IBGE e resumo por mesorregião](docs/prints/04-socioeconomia-ibge.png)
 
 ### 4. Auditoria de integridade embarcada
 
-O botão **Auditoria TSE** no topo abre o relatório gerado pelo próprio pipeline ETL, provando a reconciliação independente entre os arquivos por seção (`votacao_secao_2026_RJ` / `BR`) e a totalização oficial por município e zona (`detalhe_votacao_munzona_2026`), incluindo o tratamento de votos anulados técnicos (*sub judice*).
+O botão Auditoria TSE no topo abre o relatório gerado pelo próprio pipeline ETL, provando a reconciliação independente entre os arquivos por seção (`votacao_secao_2026_RJ` / `BR`) e a totalização oficial por município e zona (`detalhe_votacao_munzona_2026`), incluindo o tratamento de votos anulados técnicos (*sub judice*).
 
 ![Modal de auditoria de integridade e reconciliação oficial TSE](docs/prints/05-auditoria-tse.png)
 
@@ -62,12 +64,12 @@ flowchart LR
 
 ### Decisões técnicas relevantes
 
-1. **Tratamento de votos anulados técnicos (*sub judice*):** no CSV de votação por seção do TSE, candidaturas indeferidas mantêm seus votos sob o número nominal do candidato (caso dos `274.411` votos de Garotinho para Governador no RJ), enquanto `detalhe_votacao_munzona` os soma em `QT_VOTOS_NULOS_TECNICOS`. O pipeline cruza o cadastro (`consulta_cand_2026`) e os totais técnicos para que os percentuais válidos e o vencedor de cada município batam exatamente com a totalização oficial, fechando o comparecimento com **diferença zero**.
-2. **Validação geoespacial explícita:** coordenadas do TSE chegam com vírgula decimal em `Latin-1` e ocasionalmente apresentam outliers. O contrato Pydantic (`pipeline/modelos.py`) valida cada ponto contra o bounding box do Estado do Rio de Janeiro (`lat ∈ [-23.50, -20.60]`, `lon ∈ [-45.05, -40.80]`) e registra os `3` locais rejeitados em `dados/processados/locais_rejeitados_geo.json`.
-3. **Particionamento estático sem backend:** em vez de carregar um monolito de dezenas de megabytes ou manter um servidor de API pago, o pipeline exporta uma carga inicial de ~434 KB (`malha_rj.geojson` + `resumo_cargos.json` + `auditoria.json`), carrega `locais_rj.geojson` em paralelo para renderização GPU no MapLibre e busca `municipios/<cod_ibge>.json` sob demanda apenas quando o usuário abre um município.
-4. **Verificação automatizada contra regressão:** a suíte em `testes/testar_dashboard.py` (Playwright + Chrome) valida os contratos em disco, testa as interações de cargo/turno/drill-down/modal, confere ausência de overflow horizontal em desktop e mobile e possui prova negativa (`testes/provar_sabotagem.py`) confirmando que a validação falha caso qualquer total oficial seja alterado.
+1. Tratamento de votos anulados técnicos (*sub judice*): no CSV de votação por seção do TSE, candidaturas indeferidas mantêm seus votos sob o número nominal do candidato (caso dos `274.411` votos de Garotinho para Governador no RJ), enquanto `detalhe_votacao_munzona` os soma em `QT_VOTOS_NULOS_TECNICOS`. O pipeline cruza o cadastro (`consulta_cand_2026`) e os totais técnicos para que os percentuais válidos e o vencedor de cada município batam exatamente com a totalização oficial, fechando o comparecimento com diferença zero.
+2. Validação geoespacial explícita: coordenadas do TSE chegam com vírgula decimal em `Latin-1` e ocasionalmente apresentam outliers. O contrato Pydantic (`pipeline/modelos.py`) valida cada ponto contra o bounding box do Estado do Rio de Janeiro (`lat ∈ [-23.50, -20.60]`, `lon ∈ [-45.05, -40.80]`) e registra os `3` locais rejeitados em `dados/processados/locais_rejeitados_geo.json`.
+3. Particionamento estático sem backend: em vez de carregar um monolito de dezenas de megabytes ou manter um servidor de API pago, o pipeline exporta uma carga inicial de ~434 KB (`malha_rj.geojson` + `resumo_cargos.json` + `auditoria.json`), carrega `locais_rj.geojson` em paralelo para renderização GPU no MapLibre e busca `municipios/<cod_ibge>.json` sob demanda apenas quando o usuário abre um município.
+4. Verificação automatizada contra regressão: a suíte em `testes/testar_dashboard.py` (Playwright + Chrome) valida os contratos em disco, testa as interações de cargo/turno/drill-down/modal, confere ausência de overflow horizontal em desktop e mobile e possui prova negativa (`testes/provar_sabotagem.py`) confirmando que a validação falha caso qualquer total oficial seja alterado.
 
-### Reconciliação oficial verificada (TSE 2026 — RJ)
+### Reconciliação oficial verificada (TSE 2026: RJ)
 
 | Cargo | Turno | Comparecimento oficial | Soma boletins (seções) | Anulados *sub judice* | Diferença | Status |
 |---|---:|---:|---:|---:|---:|---|
@@ -82,9 +84,9 @@ flowchart LR
 
 ## Stack
 
-- **Pipeline ETL:** Python 3.12 · DuckDB 1.5.4 · Pydantic 2.13.5
-- **Front-end:** Vite 8.4.2 · React 19.3.1 · TypeScript 5.9.3 · MapLibre GL JS 6.21.0 · Lucide React 1.89.0 · CSS moderno em `@layer`
-- **Testes:** Playwright (Python) + prova negativa de integridade
+- Pipeline ETL: Python 3.12 · DuckDB 1.5.4 · Pydantic 2.13.5
+- Front-end: Vite 8.4.2 · React 19.3.1 · TypeScript 5.9.3 · MapLibre GL JS 6.21.0 · Lucide React 1.89.0 · CSS moderno em `@layer`
+- Testes: Playwright (Python) + prova negativa de integridade
 
 ## Estrutura do repositório
 
@@ -146,6 +148,10 @@ python pipeline/processar_dados.py
 
 ## Fontes oficiais
 
-- **TSE — Portal de Dados Abertos (2026):** `votacao_secao_2026_RJ.zip`, `votacao_secao_2026_BR.zip`, `detalhe_votacao_munzona_2026.zip`, `eleitorado_local_votacao_2026.zip`, `consulta_cand_2026.zip` ([dadosabertos.tse.jus.br](https://dadosabertos.tse.jus.br/)).
-- **IBGE — Serviço de Dados (API v3):** Malha Municipal UF 33, População Residente (Censo 2022, agregado `4714`) e PIB Municipal (2023, agregado `5938`) ([servicodados.ibge.gov.br](https://servicodados.ibge.gov.br/)).
-- **Mapa base:** OpenStreetMap ([openstreetmap.org](https://www.openstreetmap.org/)).
+- TSE: Portal de Dados Abertos (2026): `votacao_secao_2026_RJ.zip`, `votacao_secao_2026_BR.zip`, `detalhe_votacao_munzona_2026.zip`, `eleitorado_local_votacao_2026.zip`, `consulta_cand_2026.zip` ([dadosabertos.tse.jus.br](https://dadosabertos.tse.jus.br/)).
+- IBGE: Serviço de Dados (API v3): Malha Municipal UF 33, População Residente (Censo 2022, agregado `4714`) e PIB Municipal (2023, agregado `5938`) ([servicodados.ibge.gov.br](https://servicodados.ibge.gov.br/)).
+- Mapa base: OpenStreetMap ([openstreetmap.org](https://www.openstreetmap.org/)).
+
+## Licença
+
+Código sob a licença MIT (`LICENSE`). Os dados são públicos, do TSE (Portal de Dados Abertos) e do IBGE.
