@@ -5,6 +5,7 @@ Estado, pendências, decisões e histórico. Regras do projeto: `C:\mapa-eleicoe
 11/12/2026 · Claude Opus 5.5 — A pedido do Operador: repositório PÚBLICO, licença MIT e README limpo (`4c59a30`), site no ar pelo GitHub Pages (ramo `gh-pages`, https://luca-neves.github.io/mapa-eleicoes-rj-2026/, 200), 5 prints 4:3 tirados do site no ar e conferidos (`Desktop\linkedin\post-atlas-eleitoral\4x3`, script `capturar.py`) e rascunho do post em `texto-post.txt` (não publicado).
 
 ## Pendências
+- [ ] **Votos anulados de deputados contam como válidos no site** (achado em 22/12/2026 · Claude Opus 5.6, no `C:/pergunte-ao-atlas`): `anulado` está vazio em dep_federal e dep_estadual. São 24 federais (137.043 votos) e 41 estaduais (282.368); lista em `C:/pergunte-ao-atlas/pipeline/anulados_deputados.json`. Corrigir e republicar só com o ok do Operador.
 - [ ] [tarefa] Operador: abrir o site no celular dele e publicar o post quando quiser.
 - [ ] "Ver estado" volta o painel para o estado mas deixa o mapa no zoom da cidade/escola (visto em 11/12/2026: legenda "Zoom 10,6×" com o painel em "Panorama Estadual"); deveria voltar ao enquadramento inicial (7,3×).
 - [ ] A correlação aparece como "r = -0,00" (zero negativo) na Socioeconomia de Governador; o site também não tem favicon (404 no `favicon.ico`).
