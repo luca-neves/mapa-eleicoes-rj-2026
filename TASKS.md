@@ -2,13 +2,13 @@
 Estado, pendências, decisões e histórico. Regras do projeto: `C:\mapa-eleicoes-rj-2026\AGENTS.md`.
 
 ## Onde parei
-23/12/2026 · Claude Opus 5.6 — Votos anulados de 65 deputados fora das contas de válidos, vencedor, margem e concentração em cidade, bairro e escola; comparecimento da escola corrigido; empate com ordem fixa. Válidos iguais aos do TSE em 552 de 552 cidades/cargos. Publicado no `gh-pages` com ok do Operador.
+23/12/2026 · Claude Opus 5.6 — Votos anulados de 65 deputados fora das contas de válidos, vencedor, margem e concentração em cidade, bairro e escola; comparecimento da escola corrigido; empate com ordem fixa. Válidos iguais aos do TSE em 552 de 552 cidades/cargos. Publicado no `gh-pages` com ok do Operador. Próximo passo: corrigir o mais votado por bairro e os nomes fora dos 35 (primeira pendência), à espera do ok dele para publicar.
 
 ## Pendências
-- [ ] Deputado: o "mais votado" do bairro é escolhido só entre os 35 mais votados do estado e sai errado em pelo menos 728 de 2.035 bairros (federal) e 1.130 (estadual); o voto por escola e por cidade está certo. Quem lidera fora dos 35 aparece sem nome: 32 cidades e 1.793 escolas (federal), 48 e 2.487 (estadual). Conserto: somar todos os candidatos no bairro (`processar_dados.py`, `if nr in top_numeros`) e exportar o nome de quem aparece.
+- [ ] [tarefa] Deputado: o "mais votado" do bairro é escolhido só entre os 35 mais votados do estado e sai errado em pelo menos 728 de 2.035 bairros (federal) e 1.130 (estadual); o voto por escola e por cidade está certo. Quem lidera fora dos 35 aparece sem nome: 32 cidades e 1.793 escolas (federal), 48 e 2.487 (estadual). Conserto: somar todos os candidatos no bairro (`processar_dados.py`, `if nr in top_numeros`) e exportar o nome de quem aparece.
 - [ ] [tarefa] Operador: abrir o site no celular dele e publicar o post quando quiser.
-- [ ] "Ver estado" volta o painel para o estado mas deixa o mapa no zoom da cidade/escola (visto em 11/12/2026: legenda "Zoom 10,6×" com o painel em "Panorama Estadual"); deveria voltar ao enquadramento inicial (7,3×).
-- [ ] A correlação aparece como "r = -0,00" (zero negativo) na Socioeconomia de Governador; o site também não tem favicon (404 no `favicon.ico`).
+- [ ] [tarefa] "Ver estado" volta o painel para o estado mas deixa o mapa no zoom da cidade/escola (visto em 11/12/2026: legenda "Zoom 10,6×" com o painel em "Panorama Estadual"); deveria voltar ao enquadramento inicial (7,3×).
+- [ ] [tarefa] A correlação aparece como "r = -0,00" (zero negativo) na Socioeconomia de Governador; o site também não tem favicon (404 no `favicon.ico`).
 - [ ] Atualizar o site: `npm run build` em `app/` e enviar o conteúdo de `app/dist` (com `.nojekyll`) ao ramo `gh-pages` (feito à mão em 11/12 por uma pasta em `C:\temp\atlas-pages`; não há workflow, o token do `gh` não tem o escopo `workflow`).
 - [ ] Comparativo histórico 2022 × 2026 ou camada de perfil demográfico por seção (`perfil_eleitor_secao_2026_RJ.zip`)
 
