@@ -28,6 +28,22 @@ try:
 finally:
     AUD_PATH.write_bytes(original)
 
+# Voto anulado de volta à cidade (o defeito corrigido em 23/12/2026)
+RES_PATH = AUD_PATH.with_name("resumo_cargos.json")
+original = RES_PATH.read_bytes()
+try:
+    dados = json.loads(original.decode("utf-8"))
+    dados["cargos"]["dep_federal"]["municipios"]["1"]["3303203"]["vencedor"] = 4544
+    RES_PATH.write_text(json.dumps(dados, ensure_ascii=False), encoding="utf-8")
+    try:
+        testar_dashboard.conferir_dados_em_disco()
+    except AssertionError as exc:
+        print(f"[OK] Sabotagem capturada pelo teste como esperado: {exc}")
+    else:
+        raise RuntimeError("ERRO: o teste NÃO pegou o voto anulado!")
+finally:
+    RES_PATH.write_bytes(original)
+
 # Reconfirma passando após restaurar
 testar_dashboard.conferir_dados_em_disco()
 print("[OK] Restaurado e verificado novamente com sucesso.")

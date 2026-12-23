@@ -24,6 +24,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 DIST = RAIZ / "app" / "dist"
 CAPTURAS = RAIZ / "testes" / "capturas"
 CAPTURAS.mkdir(parents=True, exist_ok=True)
+# Arraial do Cabo tem 3 escolas sem coordenada; Nova Iguaçu, um local com voto que não está no cadastro de locais.
+COM_ESCOLA_FORA_DO_MAPA = {"Arraial do Cabo", "Nova Iguaçu"}
 
 
 def conferir_dados_em_disco() -> tuple[dict, dict]:
@@ -40,7 +42,36 @@ def conferir_dados_em_disco() -> tuple[dict, dict]:
     muns_dir = list((DIST / "dados" / "municipios").glob("*.json"))
     assert len(muns_dir) == 92, f"Esperados 92 arquivos de drill-down, encontrados {len(muns_dir)}"
     print(f"[OK] Dados em disco validados: 92 municípios, {aud['locais_geocodificados_validos']} locais, 0 diferença em 6 reconciliações.")
+    conferir_anulados(res)
     return aud, res
+
+
+def conferir_anulados(res: dict) -> None:
+    """Candidato com voto anulado não pode aparecer como votado em cidade, bairro ou escola."""
+    lista = json.loads((RAIZ / "pipeline" / "anulados_deputados.json").read_text(encoding="utf-8"))
+    anulados = {"dep_federal_t1": set(lista["deputado federal"]), "dep_estadual_t1": set(lista["deputado estadual"])}
+    for cargo, dados in res["cargos"].items():
+        for turno in dados["municipios"]:
+            anulados.setdefault(f"{cargo}_t{turno}", {c["numero"] for c in dados["candidatos"] if c["anulado"]})
+            for cod, m in dados["municipios"][turno].items():
+                assert not {m["vencedor"], m["segundo"]} & anulados[f"{cargo}_t{turno}"], f"Anulado entre os mais votados: {cargo} {cod}"
+    conferidos = 0
+    for arq in (DIST / "dados" / "municipios").glob("*.json"):
+        mun = json.loads(arq.read_text(encoding="utf-8"))
+        comparecimento: dict[str, int] = {}
+        for tipo in ("locais", "bairros"):
+            for lugar in mun[tipo]:
+                for chave, r in lugar["resultados"].items():
+                    assert not {r["w"], *map(int, r["top"])} & anulados[chave], f"Anulado em {arq.name} {tipo} {chave}"
+                    if tipo == "locais":
+                        comparecimento[chave] = comparecimento.get(chave, 0) + r["c"]
+                    conferidos += 1
+        for chave, total in comparecimento.items():
+            cargo, turno = chave.rsplit("_t", 1)
+            oficial = res["cargos"][cargo]["municipios"][turno][mun["cod_ibge"]]["comp"]
+            certo = total < oficial if mun["nome"] in COM_ESCOLA_FORA_DO_MAPA else total == oficial
+            assert certo, f"Comparecimento das escolas de {mun['nome']} {chave}: {total} de {oficial}"
+    print(f"[OK] Nenhum voto anulado entre os votados em {conferidos} resultados de escola e bairro.")
 
 
 def montar_rota_disco(page):
@@ -156,6 +187,17 @@ def rodar_testes() -> None:
         assert titulo_escola and titulo_escola != "Rio de Janeiro", f"Não entrou no nível escola: {titulo_escola}"
         page.screenshot(path=str(CAPTURAS / "04_drilldown_escola.png"))
         print(f"[OK] 04_drilldown_escola.png capturada (escola: {titulo_escola}).")
+
+        # Deputado: a cidade em que um candidato anulado aparecia na frente
+        page.get_by_role("button", name="Dep. Federal", exact=True).click()
+        page.wait_for_timeout(300)
+        page.get_by_role("button", name="Ver estado").first.click()
+        page.wait_for_timeout(400)
+        page.get_by_role("tab", name="Municípios (92)").click()
+        linha = page.locator("table tbody tr", has_text="Nilópolis").first
+        assert "Luizinho" in (linha.text_content() or ""), f"Nilópolis: {linha.text_content()}"
+        page.screenshot(path=str(CAPTURAS / "07_deputado_municipios.png"))
+        print("[OK] Deputado Federal: Nilópolis sem o candidato anulado na frente.")
 
         # 5) Abrir Modal de Auditoria TSE
         page.get_by_role("button", name="Auditoria TSE").click()

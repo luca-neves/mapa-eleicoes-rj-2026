@@ -64,14 +64,14 @@ flowchart LR
 
 ### Decisões técnicas relevantes
 
-1. Tratamento de votos anulados técnicos (*sub judice*): no CSV de votação por seção do TSE, candidaturas indeferidas mantêm seus votos sob o número nominal do candidato (caso dos `274.411` votos de Garotinho para Governador no RJ), enquanto `detalhe_votacao_munzona` os soma em `QT_VOTOS_NULOS_TECNICOS`. O pipeline cruza o cadastro (`consulta_cand_2026`) e os totais técnicos para que os percentuais válidos e o vencedor de cada município batam exatamente com a totalização oficial, fechando o comparecimento com diferença zero.
+1. Votos anulados: no CSV por seção do TSE, candidaturas indeferidas ou anuladas mantêm os votos sob o número do candidato (caso dos `274.411` votos de Garotinho para Governador), enquanto `detalhe_votacao_munzona` os soma aos nulos. Em presidente, governador e senador, o pipeline acha o candidato pelo cadastro e pelo total anulado. Em deputado, o TSE publica só o total por zona, então `pipeline/achar_anulados.py` resolve quem são por programação inteira: 24 candidatos a federal (137.043 votos) e 41 a estadual (282.368), com a soma exata nas 183 zonas e solução única. O pipeline para se os votos válidos de algum município não baterem com o TSE.
 2. Validação geoespacial explícita: coordenadas do TSE chegam com vírgula decimal em `Latin-1` e ocasionalmente apresentam outliers. O contrato Pydantic (`pipeline/modelos.py`) valida cada ponto contra o bounding box do Estado do Rio de Janeiro (`lat ∈ [-23.50, -20.60]`, `lon ∈ [-45.05, -40.80]`) e registra os `3` locais rejeitados em `dados/processados/locais_rejeitados_geo.json`.
 3. Particionamento estático sem backend: em vez de carregar um monolito de dezenas de megabytes ou manter um servidor de API pago, o pipeline exporta uma carga inicial de ~434 KB (`malha_rj.geojson` + `resumo_cargos.json` + `auditoria.json`), carrega `locais_rj.geojson` em paralelo para renderização GPU no MapLibre e busca `municipios/<cod_ibge>.json` sob demanda apenas quando o usuário abre um município.
 4. Verificação automatizada contra regressão: a suíte em `testes/testar_dashboard.py` (Playwright + Chrome) valida os contratos em disco, testa as interações de cargo/turno/drill-down/modal, confere ausência de overflow horizontal em desktop e mobile e possui prova negativa (`testes/provar_sabotagem.py`) confirmando que a validação falha caso qualquer total oficial seja alterado.
 
 ### Reconciliação oficial verificada (TSE 2026: RJ)
 
-| Cargo | Turno | Comparecimento oficial | Soma boletins (seções) | Anulados *sub judice* | Diferença | Status |
+| Cargo | Turno | Comparecimento oficial | Soma boletins (seções) | Votos anulados | Diferença | Status |
 |---|---:|---:|---:|---:|---:|---|
 | Presidente | 1º | 9.859.802 | 9.859.802 | 387 | 0 | `OK` |
 | Presidente | 2º | 10.077.449 | 10.077.449 | 0 | 0 | `OK` |

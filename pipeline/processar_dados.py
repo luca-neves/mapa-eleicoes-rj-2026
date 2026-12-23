@@ -282,6 +282,34 @@ def carregar_candidatos(con: duckdb.DuckDBPyConnection) -> dict[tuple[int, int],
     return cand_map
 
 
+def por_votos(par: tuple[int, int]) -> tuple[int, int]:
+    """Mais votado primeiro; no empate, o menor número, para a base sair igual a cada rodada."""
+    return -par[1], par[0]
+
+
+def conferir_validos(con: duckdb.DuckDBPyConnection, anulados: set[tuple[int, int]]) -> None:
+    """Em cada cidade, os votos por seção sem os anulados têm de dar os válidos nominais do TSE."""
+    con.execute("CREATE OR REPLACE TEMP TABLE anulados (cd_cargo INT, nr INT)")
+    con.executemany("INSERT INTO anulados VALUES (?, ?)", sorted(anulados))
+    linhas = con.execute(
+        """
+        SELECT d.turno, d.cd_cargo, d.cd_mun, d.validos_nom, COALESCE(SUM(v.votos), 0) AS por_secao
+        FROM detalhe_mun d
+        LEFT JOIN votos_local v
+          ON v.turno = d.turno AND v.cd_cargo = d.cd_cargo AND v.cd_mun = d.cd_mun
+         AND v.nr_votavel NOT IN (95, 96, 97)
+         AND (v.cd_cargo NOT IN (6, 7) OR v.nr_votavel >= 100)
+         AND NOT EXISTS (SELECT 1 FROM anulados a WHERE a.cd_cargo = v.cd_cargo AND a.nr = v.nr_votavel)
+        WHERE d.cd_cargo IN (1, 3, 5, 6, 7)
+        GROUP BY ALL
+        """
+    ).fetchall()
+    erradas = [linha for linha in linhas if linha[3] != linha[4]]
+    if not linhas or erradas:
+        raise SystemExit(f"Válidos não batem com o TSE em {len(erradas)} de {len(linhas)} cidades/cargos: {erradas[:5]}")
+    print(f"    Válidos nominais iguais aos do TSE em {len(linhas)} de {len(linhas)} cidades/cargos")
+
+
 def carregar_locais_votacao(
     con: duckdb.DuckDBPyConnection,
     tse_para_ibge: dict[int, str],
@@ -312,6 +340,7 @@ def carregar_locais_votacao(
         FROM read_csv('{p_loc}', delim=';', encoding='latin-1', header=true, all_varchar=true)
         WHERE NR_TURNO = '1'
         GROUP BY 1, 2, 3
+        ORDER BY 1, 2, 3
         """
     ).fetchall()
 
@@ -461,7 +490,14 @@ def main() -> None:
                 if v == ntec:
                     anulados_tecnicos_set.add((cd_c, int(nr)))
 
-    print("    Candidatos com votos anulados técnicos detectados:", sorted(anulados_tecnicos_set))
+    # Em deputado o TSE só publica o total anulado por zona; quem são vem de achar_anulados.py.
+    cd_por_nome = {"deputado federal": 6, "deputado estadual": 7}
+    lista_deputados = json.loads(Path(__file__).with_name("anulados_deputados.json").read_text(encoding="utf-8"))
+    for nome_cargo, numeros in lista_deputados.items():
+        anulados_tecnicos_set |= {(cd_por_nome[nome_cargo], int(nr)) for nr in numeros}
+
+    print("    Candidatos com votos anulados detectados:", len(anulados_tecnicos_set))
+    conferir_validos(con, anulados_tecnicos_set)
 
     print("5/6 Construindo resumo estadual, municipal e reconciliação oficial...")
     reconciliacao_lista: list[ReconciliacaoCargo] = []
@@ -498,7 +534,7 @@ def main() -> None:
               AND nr_votavel NOT IN (95, 96, 97)
               AND (cd_cargo NOT IN (6, 7) OR nr_votavel >= 100)
             GROUP BY 1
-            ORDER BY v DESC
+            ORDER BY v DESC, nr_votavel
             """
         ).fetchall()
 
@@ -539,7 +575,7 @@ def main() -> None:
                 "Votação de 2 vagas por eleitor (total de votos = 2× comparecimento)."
                 if cd == 5
                 else (
-                    f"Inclui {ntec_of:,} votos anulados técnicos (sub judice) somados em nulos no TSE.".replace(",", ".")
+                    f"Inclui {ntec_of:,} votos anulados, que o TSE soma aos nulos.".replace(",", ".")
                     if ntec_of > 0
                     else "Reconciliação exata entre boletins por seção e totalização oficial por município/zona."
                 )
@@ -588,7 +624,7 @@ def main() -> None:
             eh_anulado = (cd, nr_i) in anulados_tecnicos_set
             nome_urna = info["nome"] if info else formatar_nome_proprio(str(nm_raw))
             partido = info["partido"] if info else "S/P"
-            situacao = "ANULADO (SUB JUDICE)" if eh_anulado else (info["situacao"] if info else "NÃO ELEITO")
+            situacao = "ANULADO" if eh_anulado else (info["situacao"] if info else "NÃO ELEITO")
             cor = "#64748B" if eh_anulado else cor_do_candidato(partido, idx, cd, nr_i)
             v_t2 = cands_t2_map.get(nr_i) if 2 in cfg["turnos"] else None
             cands_validados.append(
@@ -652,8 +688,7 @@ def main() -> None:
                 # Filtra anulados técnicos para definir vencedor válido oficial
                 validos_ordenados = sorted(
                     ((nr, v) for nr, v in vm.items() if (cd, nr) not in anulados_tecnicos_set),
-                    key=lambda x: x[1],
-                    reverse=True,
+                    key=por_votos,
                 )
                 denom = dm["validos_nom"] or sum(v for _, v in validos_ordenados) or 1
                 vencedor = validos_ordenados[0][0] if validos_ordenados else 0
@@ -757,14 +792,12 @@ def main() -> None:
                     and (cd, nr) not in anulados_tecnicos_set
                 }
                 validos_loc = sum(nom_validos_dict.values())
-                ord_loc = sorted(nom_validos_dict.items(), key=lambda x: x[1], reverse=True)
+                ord_loc = sorted(nom_validos_dict.items(), key=por_votos)
                 venc = ord_loc[0][0] if ord_loc else 0
                 pct1 = round(ord_loc[0][1] * 100.0 / validos_loc, 2) if (ord_loc and validos_loc) else 0.0
                 pct2 = round(ord_loc[1][1] * 100.0 / validos_loc, 2) if (len(ord_loc) > 1 and validos_loc) else 0.0
                 margem = round(pct1 - pct2, 2)
-                comp_loc = validos_loc + br + nu + sum(
-                    v for nr, v in vl.items() if (cd, nr) in anulados_tecnicos_set
-                )
+                comp_loc = sum(vl.values())  # todo voto da urna: inclui anulados e, em deputado, legenda
                 if cd == 5:
                     comp_loc = comp_loc // 2
 
@@ -802,6 +835,7 @@ def main() -> None:
                     "p": pct1,
                     "m": margem,
                     "v": validos_loc,
+                    "c": comp_loc,
                     "br": br,
                     "nu": nu,
                     "top": top_local,
@@ -829,7 +863,7 @@ def main() -> None:
                         "aptos": b_acc["aptos"],
                         "resultados": {},
                     }
-                ord_b = sorted(b_acc["votos"].items(), key=lambda x: x[1], reverse=True)
+                ord_b = sorted(b_acc["votos"].items(), key=por_votos)
                 vb = b_acc["validos"] or 1
                 w_b = ord_b[0][0] if ord_b else 0
                 p1_b = round(ord_b[0][1] * 100.0 / vb, 2) if ord_b else 0.0
@@ -936,8 +970,8 @@ def main() -> None:
             "regiao_imediata": dm["regiao_imediata"],
             "populacao_2022": dm["populacao_2022"],
             "pib_per_capita": dm["pib_per_capita"],
-            "bairros": sorted(dm["bairros"].values(), key=lambda x: x["aptos"], reverse=True),
-            "locais": sorted(dm["locais"].values(), key=lambda x: x["aptos"], reverse=True),
+            "bairros": sorted(dm["bairros"].values(), key=lambda x: (-x["aptos"], x["bairro"])),
+            "locais": sorted(dm["locais"].values(), key=lambda x: (-x["aptos"], x["id"])),
         }
         (OUT_MUN / f"{cod_ibge}.json").write_text(
             json.dumps(dm_serial, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"

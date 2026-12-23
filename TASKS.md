@@ -2,10 +2,10 @@
 Estado, pendências, decisões e histórico. Regras do projeto: `C:\mapa-eleicoes-rj-2026\AGENTS.md`.
 
 ## Onde parei
-11/12/2026 · Claude Opus 5.5 — A pedido do Operador: repositório PÚBLICO, licença MIT e README limpo (`4c59a30`), site no ar pelo GitHub Pages (ramo `gh-pages`, https://luca-neves.github.io/mapa-eleicoes-rj-2026/, 200), 5 prints 4:3 tirados do site no ar e conferidos (`Desktop\linkedin\post-atlas-eleitoral\4x3`, script `capturar.py`) e rascunho do post em `texto-post.txt` (não publicado).
+23/12/2026 · Claude Opus 5.6 — Votos anulados de 65 deputados fora das contas de válidos, vencedor, margem e concentração em cidade, bairro e escola; comparecimento da escola corrigido; empate com ordem fixa. Válidos iguais aos do TSE em 552 de 552 cidades/cargos. Publicado no `gh-pages` com ok do Operador.
 
 ## Pendências
-- [ ] **Votos anulados de deputados contam como válidos no site** (achado em 22/12/2026 · Claude Opus 5.6, no `C:/pergunte-ao-atlas`): `anulado` está vazio em dep_federal e dep_estadual. São 24 federais (137.043 votos) e 41 estaduais (282.368); lista em `C:/pergunte-ao-atlas/pipeline/anulados_deputados.json`. Corrigir e republicar só com o ok do Operador.
+- [ ] Deputado: a lista da tela tem só os 35 mais votados do estado. O líder fica fora dela em 32 cidades (federal) e 48 (estadual) e aparece sem nome ("Nº 2223"); no bairro, o "mais votado" é escolhido só entre os 35, então pode estar errado.
 - [ ] [tarefa] Operador: abrir o site no celular dele e publicar o post quando quiser.
 - [ ] "Ver estado" volta o painel para o estado mas deixa o mapa no zoom da cidade/escola (visto em 11/12/2026: legenda "Zoom 10,6×" com o painel em "Panorama Estadual"); deveria voltar ao enquadramento inicial (7,3×).
 - [ ] A correlação aparece como "r = -0,00" (zero negativo) na Socioeconomia de Governador; o site também não tem favicon (404 no `favicon.ico`).
@@ -24,5 +24,6 @@ Estado, pendências, decisões e histórico. Regras do projeto: `C:\mapa-eleicoe
 - 08/12/2026 · Separação automática de votos anulados técnicos (*sub judice*) no pipeline — porquê: `votacao_secao` lista candidaturas indeferidas sob `NR_VOTAVEL`, enquanto `detalhe_votacao_munzona` as soma em `QT_VOTOS_NULOS_TECNICOS`; separar garante percentuais válidos e vencedores idênticos à totalização oficial do TSE.
 
 ## Histórico
+- 11/12/2026 · Claude Opus 5.5 — A pedido do Operador: repositório PÚBLICO, licença MIT e README limpo (`4c59a30`), site no ar pelo GitHub Pages (ramo `gh-pages`, https://luca-neves.github.io/mapa-eleicoes-rj-2026/, 200), 5 prints 4:3 tirados do site no ar e conferidos (`Desktop\linkedin\post-atlas-eleitoral\4x3`, script `capturar.py`) e rascunho do post em `texto-post.txt` (não publicado).
 - 08/12/2026 · Gemini 4 Neon (High) — Dashboard criado e enviado ao repositório privado (`3ddbf06`). Resultado de governador conferido por fora em 11/12/2026: 4.271.199 votos e 50,88% batem com a retotalização do TRE-RJ (sem os anulados, 49,27%).
 - 08/12/2026 · Gemini 4 Neon (High) — Criação do projeto em `C:\mapa-eleicoes-rj-2026`, download das bases oficiais TSE 2026 e IBGE, pipeline ETL DuckDB + Pydantic (reconciliação 0 dif., 99,94% geocodificação), dashboard MapLibre, testes Playwright + prova negativa, README ilustrado com 5 prints e primeiro push privado (`3ddbf06`).

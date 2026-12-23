@@ -101,6 +101,8 @@ export interface ResultadoCompacto {
   p: number;
   m: number;
   v: number;
+  /** Comparecimento da escola; os bairros não trazem. */
+  c?: number;
   br?: number;
   nu?: number;
   top: Record<string, number>;

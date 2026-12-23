@@ -100,9 +100,7 @@ export function PainelAnalitico({
         })
         .sort((a, b) => b.votos - a.votos);
 
-      const compAprox = resLocal.v + (resLocal.br ?? 0) + (resLocal.nu ?? 0);
-      const compNorm = cargo === 'senador' ? Math.round(compAprox / 2) : compAprox;
-      const compPct = localSelecionado.aptos > 0 ? (compNorm * 100) / localSelecionado.aptos : 0;
+      const compPct = localSelecionado.aptos > 0 ? ((resLocal.c ?? 0) * 100) / localSelecionado.aptos : 0;
 
       return {
         kpis: [
@@ -495,7 +493,7 @@ export function PainelAnalitico({
                 </div>
 
                 <div className="cand-numeros num">
-                  <span className="cand-pct">{c.anulado ? 'Sub jud.' : formatarPct(c.pct)}</span>
+                  <span className="cand-pct">{c.anulado ? 'Não conta' : formatarPct(c.pct)}</span>
                   <span className="cand-votos">{formatarNumero(c.votos)}</span>
                 </div>
 

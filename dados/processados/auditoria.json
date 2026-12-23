@@ -1,5 +1,5 @@
 {
-  "gerado_em": "08/12/2026 17:16",
+  "gerado_em": "23/12/2026 00:07",
   "eleicao": "Eleições Gerais 2026 (1º turno: 04/10/2026 · 2º turno: 25/10/2026)",
   "uf": "RJ",
   "total_municipios": 92,
@@ -23,7 +23,7 @@
       "anulados_sub_judice": 387,
       "total_votos_secoes": 9859802,
       "diferenca_total": 0,
-      "nota": "Inclui 387 votos anulados técnicos (sub judice) somados em nulos no TSE.",
+      "nota": "Inclui 387 votos anulados. que o TSE soma aos nulos.",
       "status": "OK"
     },
     {
@@ -59,7 +59,7 @@
       "anulados_sub_judice": 274411,
       "total_votos_secoes": 9845867,
       "diferenca_total": 0,
-      "nota": "Inclui 274.411 votos anulados técnicos (sub judice) somados em nulos no TSE.",
+      "nota": "Inclui 274.411 votos anulados. que o TSE soma aos nulos.",
       "status": "OK"
     },
     {
@@ -95,7 +95,7 @@
       "anulados_sub_judice": 137043,
       "total_votos_secoes": 9845867,
       "diferenca_total": 0,
-      "nota": "Inclui 137.043 votos anulados técnicos (sub judice) somados em nulos no TSE.",
+      "nota": "Inclui 137.043 votos anulados. que o TSE soma aos nulos.",
       "status": "OK"
     },
     {
@@ -113,7 +113,7 @@
       "anulados_sub_judice": 282368,
       "total_votos_secoes": 9845867,
       "diferenca_total": 0,
-      "nota": "Inclui 282.368 votos anulados técnicos (sub judice) somados em nulos no TSE.",
+      "nota": "Inclui 282.368 votos anulados. que o TSE soma aos nulos.",
       "status": "OK"
     }
   ],

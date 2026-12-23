@@ -110,7 +110,7 @@ export function ModalAuditoria({ aberto, auditoria, onFechar }: ModalAuditoriaPr
                       <th className="col-num">Turno</th>
                       <th className="col-num">Comparecimento oficial</th>
                       <th className="col-num">Soma boletins (seções)</th>
-                      <th className="col-num">Anulados sub judice</th>
+                      <th className="col-num">Votos anulados</th>
                       <th className="col-num">Diferença</th>
                       <th>Status</th>
                     </tr>
@@ -134,12 +134,13 @@ export function ModalAuditoria({ aberto, auditoria, onFechar }: ModalAuditoriaPr
               </div>
 
               <p style={{ fontSize: 12.5, color: 'var(--texto-sec)', margin: '0 0 14px', lineHeight: 1.55 }}>
-                <strong>Nota sobre votos anulados técnicos (sub judice):</strong> no arquivo por seção
+                <strong>Votos anulados:</strong> no arquivo por seção
                 eleitoral do TSE, votos atribuídos a candidaturas indeferidas ou anuladas ainda aparecem
                 sob o número do candidato (como os 274.411 votos de Garotinho para Governador), enquanto a
-                totalização oficial (<code>detalhe_votacao_munzona</code>) os contabiliza em nulos técnicos.
-                O pipeline identifica automaticamente essas candidaturas para que os percentuais válidos e o
-                vencedor de cada município batam exatamente com a totalização oficial do TSE.
+                totalização oficial (<code>detalhe_votacao_munzona</code>) os soma aos nulos. Para deputado, o
+                TSE publica só o total anulado por zona: 24 candidatos a federal e 41 a estadual foram
+                identificados pela única combinação que fecha todas as zonas. Sem eles, os votos válidos
+                batem com o TSE em cada município e cargo.
               </p>
 
               <h3 className="secao-titulo" style={{ marginBottom: 8 }}>
